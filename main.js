@@ -10,8 +10,10 @@ const recipeName = document.getElementById("recipeName");
 const typeCuisine = document.getElementById("cuisine");
 const difficulty = document.getElementById("difficulty");
 const prepTime = document.getElementById("prepTime");
+const search=document.getElementById("searchInput")
+const btnChercher=document.getElementById("searchBtn")
    let copiePlats=[]
-const PlatAjout = {};
+
 async function appel() {
   const datae = await loadCard();
    copiePlats=[...datae.recipes]
@@ -37,7 +39,7 @@ btnAnnuler2.addEventListener("click", () => {
 });
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-
+  const PlatAjout = {};
   if (!valider(recipeName.value)) {
     recipeName.nextElementSibling.textContent = "ressayer une autre fois";
   } else {
@@ -62,12 +64,19 @@ form.addEventListener("submit", (e) => {
     prepTime.nextElementSibling.textContent = "";
     PlatAjout.prepTimeMinutes = prepTime.value;
   }
-  console.log(PlatAjout);
+    if (valider(recipeName.value)&&valider(typeCuisine.value)&&difficulty.value&&validerTime(prepTime.value)){
+      modal.close()
+        console.log(PlatAjout);
   ajouter(PlatAjout);
+console.log(copiePlats.length)
+ PlatAjout.id = Math.max(...copiePlats.map(plat => plat.id)) + 1;
+ 
  copiePlats.push(PlatAjout);
   displayRecipes(copiePlats);
-  
+  console.log(copiePlats)
+    }
 });
+
 document.addEventListener("click", function(e) {
 
     const platDelete = e.target.closest("[data-id]");
@@ -83,3 +92,17 @@ document.addEventListener("click", function(e) {
     displayRecipes(copiePlats);
 
 });
+btnChercher.addEventListener("click",()=>{
+    console.log(search.value)
+  const tabchercher = copiePlats.filter(
+    recette => recette.name.toLowerCase().includes(search.value.toLowerCase())
+);
+nombre.textContent=tabchercher.length
+displayRecipes(tabchercher)
+if (search.value=""){
+  displayRecipes(copiePlats)
+  nombre.textContent=copiePlats.length
+
+}
+    
+})
