@@ -12,6 +12,7 @@ const difficulty = document.getElementById("difficulty");
 const prepTime = document.getElementById("prepTime");
 const search=document.getElementById("searchInput")
 const btnChercher=document.getElementById("searchBtn")
+const btnAfficherTous=document.getElementById("resetBtn")
    let copiePlats=[]
 
 async function appel() {
@@ -73,6 +74,7 @@ console.log(copiePlats.length)
  
  copiePlats.push(PlatAjout);
   displayRecipes(copiePlats);
+    nombre.textContent=copiePlats.length
   console.log(copiePlats)
     }
 });
@@ -105,4 +107,8 @@ if (search.value=""){
 
 }
     
+})
+btnAfficherTous.addEventListener("click",()=>{
+  displayRecipes(copiePlats);
+    nombre.textContent=copiePlats.length
 })
